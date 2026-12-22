@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>指标看板与复盘｜项目6</title>
+<style>body{font-family:"Microsoft YaHei",sans-serif;background:#f6f8fb;color:#0f172a;margin:0;font-size:13px}
+header{background:#0f172a;color:#fff;padding:18px 28px}header h1{margin:0;font-size:19px}header small{color:#94a3b8}
+main{max-width:1280px;margin:0 auto;padding:20px}h2{font-size:16px;margin:22px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+.card .l{color:#64748b;font-size:11px}.card .v{font-size:22px;font-weight:700;margin-top:4px}.card .d{font-size:11px;color:#059669}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.box{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left}th{background:#f8fafc}
+.num{text-align:right}.note{color:#64748b;font-size:11px;line-height:1.7}img{width:100%;border:1px solid #e2e8f0;border-radius:8px}
+</style></head><body><header><h1>指标看板与复盘｜客户成功 AI 助手与订阅商业化</h1>
+<small>seed=20261222 · 评估日 2026-12-21 · 全量模拟/自测数据 · 验证方式：verify.py + SQL 复算</small></header><main>
+<div class="cards">
+<div class="card"><div class="l">模拟客户总数</div><div class="v">120</div><div class="d">24 试用 + 96 付费</div></div>
+<div class="card"><div class="l">预警召回率（优化后）</div><div class="v">81.8%</div><div class="d">基线 27.3% · TP=18 FP=7 FN=4</div></div>
+<div class="card"><div class="l">60 天续费率（优化后）</div><div class="v">82.1%</div><div class="d">基线 71.8%</div></div>
+<div class="card"><div class="l">模拟毛利率（优化后）</div><div class="v">76.0%</div><div class="d">单次生成成本 ¥0.28</div></div>
+</div>
+<h2>1. 核心指标：优化前后对比（模拟/自测）</h2>
+<div class="box"><table><thead><tr><th>指标</th><th>计算口径</th><th class="num">基线（无AI分层）</th><th class="num">优化后（AI+人机协同）</th><th class="num">变化</th></tr></thead><tbody><tr><td><b>预警召回率</b></td><td>被提前预警的流失客户 / 流失客户总数</td><td class='num'>27.3%</td><td class='num'><b>81.8%</b></td><td class='num' style='color:#059669'>+54.5pp</td></tr><tr><td><b>60 天续费率</b></td><td>到期60天内续费客户 / 到期客户</td><td class='num'>71.8%</td><td class='num'><b>82.1%</b></td><td class='num' style='color:#059669'>+10.3pp</td></tr><tr><td><b>试用转付费率</b></td><td>14天窗口内付费试用 / 到期试用</td><td class='num'>16.7%</td><td class='num'><b>25.0%</b></td><td class='num' style='color:#059669'>+8.3pp</td></tr><tr><td><b>ARPU（¥/月）</b></td><td>(基础MRR+增购MRR) / 付费客户数</td><td class='num'>¥3715.62</td><td class='num'><b>¥3906.77</b></td><td class='num' style='color:#059669'>+5.1%</td></tr><tr><td><b>毛利率</b></td><td>(MRR−生成成本−固定基础设施) / MRR</td><td class='num'>69.8%</td><td class='num'><b>76.0%</b></td><td class='num' style='color:#059669'>+6.2pp</td></tr><tr><td><b>单次生成成本（¥）</b></td><td>(推理+检索+存储分摊) / 生成次数</td><td class='num'>¥0.42</td><td class='num'><b>¥0.28</b></td><td class='num' style='color:#059669'>−33.3%</td></tr><tr><td><b>NPS</b></td><td>%推荐者(9-10) − %贬损者(0-6)</td><td class='num'>21.9</td><td class='num'><b>35.4</b></td><td class='num' style='color:#059669'>+13.5</td></tr></tbody></table>
+<p class="note">验证：同一 120 家模拟客户反事实推演，公共随机数 u_renew/u_exp/u_rescue 固定；SQL 复算见 <code>09_脚本与可复现环境/verify.py</code>。不可作为线上实验结论。</p></div>
+<h2>2. 分层、预警与增购线索分布</h2>
+<div class="grid">
+<div class="box"><h3>健康度分层（120家）</h3><table><tbody><tr><td>健康</td><td class='num'>55</td></tr><tr><td>关注</td><td class='num'>35</td></tr><tr><td>风险</td><td class='num'>0</td></tr><tr><td>危急</td><td class='num'>30</td></tr></tbody></table><p class="note">权重 30/30/25/15，阈值 80/65/50</p></div>
+<div class="box"><h3>预警规则命中次数</h3><table><tbody><tr><td>R-C01</td><td class='num'>21</td></tr><tr><td>R-C02</td><td class='num'>24</td></tr><tr><td>R-C03</td><td class='num'>9</td></tr><tr><td>R-C04</td><td class='num'>30</td></tr><tr><td>R-C05</td><td class='num'>30</td></tr></tbody></table><p class="note">共 114 条命中，覆盖 25 家客户</p></div>
+<div class="box"><h3>增购线索规则命中</h3><table><tbody><tr><td>R-U01</td><td class='num'>67</td></tr><tr><td>R-U02</td><td class='num'>0</td></tr><tr><td>R-U03</td><td class='num'>1</td></tr><tr><td>R-U04</td><td class='num'>13</td></tr></tbody></table><p class="note">共 81 条线索，R-U02 本期为 0（席位增长信号未触发）</p></div>
+</div>
+<h2>3. 可视化图表</h2>
+<div class="grid"><div class="box"><img src="charts/01_metrics_before_after.png" alt="指标对比"></div>
+<div class="box"><img src="charts/02_tier_and_rules.png" alt="分层与规则"></div>
+<div class="box"><img src="charts/03_cost_and_confusion.png" alt="成本与混淆矩阵"></div></div>
+<p class="note">图 1：基线 vs 优化后核心指标；图 2：健康度分层与预警/线索规则命中；图 3：单次生成成本拆解与预警混淆矩阵。</p>
+</main></body></html>

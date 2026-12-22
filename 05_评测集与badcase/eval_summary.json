@@ -1,0 +1,92 @@
+{
+  "confusion_matrix": {
+    "TP": 18,
+    "FP": 7,
+    "FN": 4,
+    "TN": 67,
+    "prevalence": 0.2292,
+    "recall": 0.8182,
+    "precision": 0.72,
+    "f1": 0.766,
+    "specificity": 0.9054
+  },
+  "baseline": {
+    "scenario": "baseline",
+    "paid_customers": 96,
+    "cohort60": 39,
+    "renewal_rate_60d": 0.717948717948718,
+    "renewal_rate_all": 0.7708333333333334,
+    "churn_count": 22,
+    "alert_triggered": 19,
+    "alert_recall": 0.2727272727272727,
+    "trial_converted": 4,
+    "trial_total": 24,
+    "trial_to_paid": 0.16666666666666666,
+    "mrr": 356700.0,
+    "arpu": 3715.625,
+    "expansion_count": 12,
+    "expansion_mrr": 15700.0,
+    "generations_month": 125651,
+    "unit_cost": 0.42,
+    "gen_cost_month": 52773.42,
+    "fixed_infra_month": 55000.0,
+    "gross_margin": 0.6978597701149426,
+    "nps": 21.875
+  },
+  "optimized": {
+    "scenario": "optimized",
+    "paid_customers": 96,
+    "cohort60": 39,
+    "renewal_rate_60d": 0.8205128205128205,
+    "renewal_rate_all": 0.84375,
+    "churn_count": 22,
+    "alert_triggered": 25,
+    "alert_recall": 0.8181818181818182,
+    "trial_converted": 6,
+    "trial_total": 24,
+    "trial_to_paid": 0.25,
+    "mrr": 375050.0,
+    "arpu": 3906.7708333333335,
+    "expansion_count": 31,
+    "expansion_mrr": 34050.0,
+    "generations_month": 125651,
+    "unit_cost": 0.28,
+    "gen_cost_month": 35182.280000000006,
+    "fixed_infra_month": 55000.0,
+    "gross_margin": 0.7595459805359285,
+    "nps": 35.416666666666664
+  },
+  "ab": {
+    "exp1_trial_paywall": {
+      "name": "软付费墙+价值提示 vs 硬付费墙",
+      "primary_metric": "试用转付费率",
+      "baseline": 0.16666666666666666,
+      "mde_abs": 0.04,
+      "alpha": 0.05,
+      "power": 0.8,
+      "n_per_arm": 1489,
+      "guardrails": [
+        "NPS下降≤3",
+        "试用投诉率≤2%",
+        "付费墙跳过率"
+      ]
+    },
+    "exp2_alert_sop": {
+      "name": "AI分层+CSM人机协同 vs 纯CSM经验触达",
+      "primary_metric": "60天续费率",
+      "baseline": 0.717948717948718,
+      "mde_abs": 0.06,
+      "alpha": 0.05,
+      "power": 0.8,
+      "n_per_arm": 821,
+      "guardrails": [
+        "CSM人均工时增幅≤15%",
+        "客户投诉率不升",
+        "误报触达率≤25%"
+      ]
+    },
+    "note": "样本量按两比例双侧Z检验计算；本项目120家模拟客户仅用于口径演示，统计功效不足，不可作为线上结论。"
+  },
+  "badcase_count": 68,
+  "validation": "模拟/自测：固定种子20261222，SQL复算见verify.py"
+}
