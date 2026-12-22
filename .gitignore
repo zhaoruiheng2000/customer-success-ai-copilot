@@ -1,0 +1,7 @@
+# WorkBuddy preview artifacts
+*.miora
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
